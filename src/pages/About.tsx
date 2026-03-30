@@ -7,7 +7,6 @@ import {
   Users,
   CheckCircle,
   ArrowRight,
-  Clock,
   Shield,
   HeartHandshake,
   Lightbulb,
@@ -15,6 +14,7 @@ import {
 import Layout from "@/components/layout/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Button } from "@/components/ui/button";
+import aboutStoryImage from "@/assets/about-story.jpg";
 
 const milestones = [
   { year: "2014", title: "Founded", description: "Started with a vision to provide reliable printing solutions" },
@@ -60,7 +60,7 @@ const About = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="pt-32 pb-20 lg:pt-40 lg:pb-28 bg-gradient-to-br from-primary via-secondary to-primary relative overflow-hidden">
+      <section className="pt-32 pb-20 bg-gradient-to-br from-primary via-secondary to-primary relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
@@ -74,23 +74,11 @@ const About = () => {
             transition={{ duration: 0.8 }}
             className="text-center max-w-4xl mx-auto"
           >
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.6 }}
-              className="inline-flex items-center gap-2 px-4 py-2 bg-accent/20 rounded-full mb-6"
-            >
-              <Award className="w-4 h-4 text-accent" />
-              <span className="text-accent font-semibold text-sm">
-                Since 2014
-              </span>
-            </motion.div>
-
             <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold text-primary-foreground leading-tight mb-6">
               About <span className="text-accent">PrintPro</span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto">
-              For over a decade, we've been the trusted partner for businesses seeking 
+              For over a decade, we've been the trusted partner for businesses seeking
               reliable, professional printer rental and printing solutions.
             </p>
           </motion.div>
@@ -98,7 +86,7 @@ const About = () => {
       </section>
 
       {/* Company Story Section */}
-      <section className="py-20 lg:py-28 bg-background">
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <AnimatedSection direction="left">
@@ -110,21 +98,21 @@ const About = () => {
               </h2>
               <div className="space-y-4 text-muted-foreground text-lg leading-relaxed">
                 <p>
-                  PrintPro was founded with a simple mission: to provide businesses with 
-                  reliable, cost-effective printing solutions that they can depend on. 
-                  Over the past 10+ years, we've grown from a small local operation to 
+                  PrintPro was founded with a simple mission: to provide businesses with
+                  reliable, cost-effective printing solutions that they can depend on.
+                  Over the past 10+ years, we've grown from a small local operation to
                   a trusted partner serving over 500 businesses.
                 </p>
                 <p>
-                  Our journey began when we noticed that many businesses struggled with 
-                  managing their printing infrastructure. The high costs of purchasing 
-                  equipment, maintenance headaches, and technology upgrades were 
+                  Our journey began when we noticed that many businesses struggled with
+                  managing their printing infrastructure. The high costs of purchasing
+                  equipment, maintenance headaches, and technology upgrades were
                   creating significant challenges for companies of all sizes.
                 </p>
                 <p>
-                  Today, we specialize in Canon and HP enterprise machines, offering 
-                  flexible rental solutions that grow with your business. Our commitment 
-                  to quality, reliability, and customer service remains at the core of 
+                  Today, we specialize in Canon and HP enterprise machines, offering
+                  flexible rental solutions that grow with your business. Our commitment
+                  to quality, reliability, and customer service remains at the core of
                   everything we do.
                 </p>
               </div>
@@ -132,34 +120,12 @@ const About = () => {
 
             <AnimatedSection direction="right">
               <div className="relative">
-                {/* Timeline */}
-                <div className="space-y-6">
-                  {milestones.map((milestone, index) => (
-                    <motion.div
-                      key={milestone.year}
-                      initial={{ opacity: 0, x: 20 }}
-                      whileInView={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
-                      viewport={{ once: true }}
-                      className="flex gap-6 items-start"
-                    >
-                      <div className="w-20 flex-shrink-0">
-                        <div className="font-display text-2xl font-bold text-accent">
-                          {milestone.year}
-                        </div>
-                      </div>
-                      <div className="flex-1 pb-6 border-l-2 border-border pl-6 relative">
-                        <div className="absolute -left-[9px] top-0 w-4 h-4 bg-accent rounded-full" />
-                        <h4 className="font-display font-bold text-foreground mb-1">
-                          {milestone.title}
-                        </h4>
-                        <p className="text-muted-foreground text-sm">
-                          {milestone.description}
-                        </p>
-                      </div>
-                    </motion.div>
-                  ))}
-                </div>
+                <div className="absolute -inset-4 bg-accent/20 rounded-3xl blur-3xl" />
+                <img
+                  src={aboutStoryImage}
+                  alt="Our Company Story - Professional printing setup"
+                  className="relative rounded-2xl shadow-2xl w-full object-cover"
+                />
               </div>
             </AnimatedSection>
           </div>
@@ -167,7 +133,7 @@ const About = () => {
       </section>
 
       {/* Mission & Vision Section */}
-      <section className="py-20 lg:py-28 bg-muted">
+      <section className="py-20 bg-muted">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
             <AnimatedSection delay={0}>
@@ -179,9 +145,9 @@ const About = () => {
                   Our Mission
                 </h3>
                 <p className="text-muted-foreground text-lg leading-relaxed">
-                  To deliver reliable, cost-effective, and high-quality printing solutions 
-                  that empower businesses to focus on what they do best. We strive to be 
-                  the most trusted printing partner through exceptional service, 
+                  To deliver reliable, cost-effective, and high-quality printing solutions
+                  that empower businesses to focus on what they do best. We strive to be
+                  the most trusted printing partner through exceptional service,
                   well-maintained equipment, and responsive technical support.
                 </p>
               </div>
@@ -196,9 +162,9 @@ const About = () => {
                   Our Vision
                 </h3>
                 <p className="text-primary-foreground/80 text-lg leading-relaxed">
-                  To become the most trusted long-term printing partner for businesses 
-                  across industries. We envision a future where every business, regardless 
-                  of size, has access to premium printing technology without the burden 
+                  To become the most trusted long-term printing partner for businesses
+                  across industries. We envision a future where every business, regardless
+                  of size, has access to premium printing technology without the burden
                   of ownership and maintenance.
                 </p>
               </div>
@@ -208,7 +174,7 @@ const About = () => {
       </section>
 
       {/* Experience & Expertise Section */}
-      <section className="py-20 lg:py-28 bg-background">
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <AnimatedSection direction="left">
@@ -218,7 +184,7 @@ const About = () => {
                   <div className="text-center mb-8">
                     <Award className="w-16 h-16 text-accent mx-auto mb-4" />
                     <div className="font-display text-5xl font-bold text-foreground mb-2">
-                      10+ Years
+                      20+ Years
                     </div>
                     <div className="text-xl text-muted-foreground">
                       of Industry Experience
@@ -252,8 +218,8 @@ const About = () => {
                 Deep Technical Knowledge
               </h2>
               <p className="text-muted-foreground text-lg mb-8 leading-relaxed">
-                Our team brings deep expertise in Canon and HP enterprise machines. 
-                We understand the nuances of different printer models, their ideal 
+                Our team brings deep expertise in Canon and HP enterprise machines.
+                We understand the nuances of different printer models, their ideal
                 use cases, and how to optimize them for your specific needs.
               </p>
 
@@ -283,14 +249,14 @@ const About = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="py-20 lg:py-28 bg-primary">
+      <section className="py-20 bg-primary">
         <div className="container mx-auto px-4 lg:px-8">
           <AnimatedSection className="text-center max-w-3xl mx-auto">
             <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-primary-foreground mb-6">
               Ready to Experience the Difference?
             </h2>
             <p className="text-primary-foreground/80 text-lg mb-8">
-              Join over 500 businesses who trust PrintPro for their printing needs. 
+              Join over 500 businesses who trust PrintPro for their printing needs.
               Let's discuss how we can help optimize your printing infrastructure.
             </p>
             <Link to="/contact">

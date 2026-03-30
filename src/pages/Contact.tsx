@@ -4,7 +4,6 @@ import {
   Phone,
   Mail,
   MapPin,
-  Clock,
   Send,
   Loader2,
   CheckCircle,
@@ -21,25 +20,19 @@ const contactInfo = [
   {
     icon: Phone,
     title: "Phone",
-    details: ["+91 98765 43210", "+91 98765 43211"],
-    action: "tel:+919876543210",
+    details: ["+91 8080466633"],
+    action: "tel:+918080466633",
   },
   {
     icon: Mail,
     title: "Email",
-    details: ["info@printpro.com", "support@printpro.com"],
-    action: "mailto:info@printpro.com",
+    details: ["idevprint@gmail.com"],
+    action: "mailto:idevprint@gmail.com",
   },
   {
     icon: MapPin,
     title: "Office Address",
-    details: ["123 Business District", "Andheri East, Mumbai 400069"],
-    action: null,
-  },
-  {
-    icon: Clock,
-    title: "Working Hours",
-    details: ["Monday - Saturday", "9:00 AM - 7:00 PM"],
+    details: ["Taloja, MIDC Kohinoor Ind Complex - B 213, Navi Mumbai, Maharashtra"],
     action: null,
   },
 ];
@@ -59,22 +52,42 @@ const Contact = () => {
     e.preventDefault();
     setIsSubmitting(true);
 
-    // Simulate form submission
-    await new Promise((resolve) => setTimeout(resolve, 1500));
+    try {
+      const response = await fetch("https://deeppink-vulture-135721.hostingersite.com/send_mail.php", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ ...formData, source: "Contact" }),
+      });
 
-    toast({
-      title: "Message Sent!",
-      description: "We'll get back to you within 24 hours.",
-    });
+      const result = await response.json();
 
-    setIsSubmitting(false);
-    setFormData({
-      fullName: "",
-      companyName: "",
-      phone: "",
-      email: "",
-      message: "",
-    });
+      if (result.status === "success") {
+        toast({
+          title: "Message Sent!",
+          description: "We'll get back to you within 24 hours.",
+        });
+        setFormData({
+          fullName: "",
+          companyName: "",
+          phone: "",
+          email: "",
+          message: "",
+        });
+      } else {
+        throw new Error(result.message || "Failed to send message");
+      }
+    } catch (error) {
+      toast({
+        title: "Error",
+        description: "Failed to send message. Please try again later.",
+        variant: "destructive",
+      });
+      console.error("Submission error:", error);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (field: string, value: string) => {
@@ -84,7 +97,7 @@ const Contact = () => {
   return (
     <Layout>
       {/* Hero Section */}
-      <section className="pt-32 pb-16 lg:pt-40 lg:pb-20 bg-gradient-to-br from-primary via-secondary to-primary relative overflow-hidden">
+      <section className="pt-32 pb-16 bg-gradient-to-br from-primary via-secondary to-primary relative overflow-hidden">
         <div className="absolute inset-0 opacity-10">
           <div className="absolute inset-0" style={{
             backgroundImage: `url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.4'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")`,
@@ -102,7 +115,7 @@ const Contact = () => {
               Contact <span className="text-accent">Us</span>
             </h1>
             <p className="text-lg md:text-xl text-primary-foreground/80 max-w-3xl mx-auto">
-              Have questions about our printer rental services? Get in touch with our 
+              Have questions about our printer rental services? Get in touch with our
               team and we'll help you find the perfect solution for your needs.
             </p>
           </motion.div>
@@ -123,7 +136,7 @@ const Contact = () => {
                   We're Here to Help
                 </h2>
                 <p className="text-muted-foreground text-lg mb-8">
-                  Reach out to us through any of the following channels. Our team 
+                  Reach out to us through any of the following channels. Our team
                   is ready to assist you with your printing requirements.
                 </p>
 
@@ -216,27 +229,25 @@ const Contact = () => {
                         />
                       </div>
                       <div className="space-y-2">
-                        <Label htmlFor="email">Email Address *</Label>
+                        <Label htmlFor="email">Email Address</Label>
                         <Input
                           id="email"
                           type="email"
                           placeholder="john@company.com"
                           value={formData.email}
                           onChange={(e) => handleChange("email", e.target.value)}
-                          required
                           className="h-12"
                         />
                       </div>
                     </div>
 
                     <div className="space-y-2">
-                      <Label htmlFor="message">Your Message *</Label>
+                      <Label htmlFor="message">Your Message</Label>
                       <Textarea
                         id="message"
                         placeholder="Tell us about your printing requirements..."
                         value={formData.message}
                         onChange={(e) => handleChange("message", e.target.value)}
-                        required
                         rows={5}
                         className="resize-none"
                       />
@@ -266,31 +277,6 @@ const Contact = () => {
               </AnimatedSection>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Trust Indicators */}
-      <section className="py-16 bg-muted">
-        <div className="container mx-auto px-4 lg:px-8">
-          <AnimatedSection>
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              {[
-                { value: "24 Hours", label: "Response Time" },
-                { value: "10+ Years", label: "Industry Experience" },
-                { value: "500+", label: "Satisfied Clients" },
-              ].map((stat) => (
-                <div key={stat.label} className="p-6">
-                  <div className="flex justify-center mb-3">
-                    <CheckCircle className="w-8 h-8 text-accent" />
-                  </div>
-                  <div className="font-display text-3xl font-bold text-foreground mb-1">
-                    {stat.value}
-                  </div>
-                  <div className="text-muted-foreground">{stat.label}</div>
-                </div>
-              ))}
-            </div>
-          </AnimatedSection>
         </div>
       </section>
     </Layout>

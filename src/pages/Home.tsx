@@ -1,3 +1,4 @@
+import { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import {
@@ -7,7 +8,6 @@ import {
   Network,
   LayoutGrid,
   ArrowRight,
-  CheckCircle,
   Building2,
   HardHat,
   Landmark,
@@ -16,11 +16,20 @@ import {
   Wrench,
   Users,
   Award,
+  CheckCircle,
 } from "lucide-react";
 import Layout from "@/components/layout/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
+import EnquiryModal from "@/components/EnquiryModal";
 import { Button } from "@/components/ui/button";
 import heroImage from "@/assets/hero-printer.jpg";
+import whyChooseUsImage from "@/assets/trust-partnership.png";
+import {
+  PrinterModel,
+  canonPrinters,
+  hpPrinters,
+  largeFormatPrinters,
+} from "@/data/printers";
 
 const services = [
   {
@@ -53,7 +62,7 @@ const services = [
 const whyChooseUs = [
   {
     icon: Award,
-    title: "10+ Years Experience",
+    title: "20+ Years Experience",
     description: "A decade of trusted expertise in printer rental and printing solutions.",
   },
   {
@@ -82,6 +91,24 @@ const industries = [
 ];
 
 const Home = () => {
+  const [featuredPrinters, setFeaturedPrinters] = useState<PrinterModel[]>([]);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+  const [selectedPrinter, setSelectedPrinter] = useState("");
+
+  useEffect(() => {
+    // Randomly select one printer from each category
+    const randomCanon = canonPrinters[Math.floor(Math.random() * canonPrinters.length)];
+    const randomHp = hpPrinters[Math.floor(Math.random() * hpPrinters.length)];
+    const randomLargeFormat = largeFormatPrinters[Math.floor(Math.random() * largeFormatPrinters.length)];
+
+    setFeaturedPrinters([randomCanon, randomHp, randomLargeFormat]);
+  }, []);
+
+  const handleEnquiry = (printerName: string) => {
+    setSelectedPrinter(printerName);
+    setIsModalOpen(true);
+  };
+
   return (
     <Layout>
       {/* Hero Section */}
@@ -102,18 +129,6 @@ const Home = () => {
               transition={{ duration: 0.8, ease: "easeOut" }}
               className="text-center lg:text-left"
             >
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2, duration: 0.6 }}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-accent/20 rounded-full mb-6"
-              >
-                <Award className="w-4 h-4 text-accent" />
-                <span className="text-accent font-semibold text-sm">
-                  10+ Years of Excellence
-                </span>
-              </motion.div>
-
               <motion.h1
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -130,8 +145,8 @@ const Home = () => {
                 transition={{ delay: 0.4, duration: 0.6 }}
                 className="text-lg md:text-xl text-primary-foreground/80 mb-8 max-w-xl mx-auto lg:mx-0"
               >
-                Premium printer rental and printing solutions for corporates, offices, 
-                architects & engineers. Experience reliability with our well-maintained 
+                Premium printer rental and printing solutions for corporates, offices,
+                architects & engineers. Experience reliability with our well-maintained
                 Canon & HP machines.
               </motion.p>
 
@@ -153,29 +168,6 @@ const Home = () => {
                   </Button>
                 </Link>
               </motion.div>
-
-              {/* Stats */}
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.6 }}
-                className="grid grid-cols-3 gap-8 mt-12 pt-8 border-t border-primary-foreground/20"
-              >
-                {[
-                  { value: "10+", label: "Years Experience" },
-                  { value: "500+", label: "Happy Clients" },
-                  { value: "1000+", label: "Printers Deployed" },
-                ].map((stat) => (
-                  <div key={stat.label} className="text-center lg:text-left">
-                    <div className="font-display text-3xl font-bold text-accent">
-                      {stat.value}
-                    </div>
-                    <div className="text-sm text-primary-foreground/70">
-                      {stat.label}
-                    </div>
-                  </div>
-                ))}
-              </motion.div>
             </motion.div>
 
             {/* Hero Image */}
@@ -196,26 +188,10 @@ const Home = () => {
             </motion.div>
           </div>
         </div>
-
-        {/* Scroll Indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1, duration: 0.6 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="w-6 h-10 border-2 border-primary-foreground/30 rounded-full flex items-start justify-center pt-2"
-          >
-            <div className="w-1.5 h-3 bg-accent rounded-full" />
-          </motion.div>
-        </motion.div>
       </section>
 
       {/* Services Section */}
-      <section className="py-20 lg:py-28 bg-background">
+      <section className="py-20 bg-background">
         <div className="container mx-auto px-4 lg:px-8">
           <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-accent font-semibold text-sm uppercase tracking-wider">
@@ -253,11 +229,82 @@ const Home = () => {
         </div>
       </section>
 
+      {/* Featured Printers Section */}
+      <section className="py-20 bg-muted/50">
+        <div className="container mx-auto px-4 lg:px-8">
+          <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
+            <span className="text-accent font-semibold text-sm uppercase tracking-wider">
+              Featured Machines
+            </span>
+            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mt-3 mb-4">
+              Top-Rated Printers
+            </h2>
+            <p className="text-muted-foreground text-lg">
+              Explore our most popular rental options, selected for their reliability and performance
+            </p>
+          </AnimatedSection>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredPrinters.map((printer, index) => (
+              <AnimatedSection key={printer.id} delay={index * 0.05}>
+                <div className="h-full flex flex-col p-6 bg-card rounded-2xl border border-border shadow-card card-hover group">
+                  <div className="w-full h-48 mb-5 overflow-hidden rounded-xl bg-muted group-hover:shadow-md transition-all duration-300">
+                    <img
+                      src={printer.image}
+                      alt={printer.name}
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                    />
+                  </div>
+                  <h3 className="font-display text-xl font-bold text-foreground mb-4">
+                    {printer.name}
+                  </h3>
+                  <ul className="space-y-2 mb-6">
+                    {printer.features.slice(0, 3).map((feature) => (
+                      <li key={feature} className="flex items-center gap-2 text-muted-foreground text-sm">
+                        <CheckCircle className="w-4 h-4 text-accent flex-shrink-0" />
+                        {feature}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    variant="accent"
+                    className="w-full mt-auto"
+                    onClick={() => handleEnquiry(printer.name)}
+                  >
+                    Enquiry Now
+                    <ArrowRight className="w-4 h-4" />
+                  </Button>
+                </div>
+              </AnimatedSection>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link to="/printers">
+              <Button variant="outline" size="lg">
+                View All Printers <ArrowRight className="ml-2 w-4 h-4" />
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* Why Choose Us Section */}
-      <section className="py-20 lg:py-28 bg-muted">
+      <section className="py-20 bg-muted">
         <div className="container mx-auto px-4 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
             <AnimatedSection direction="left">
+              <div className="relative">
+                <div className="absolute -inset-4 bg-accent/20 rounded-3xl blur-3xl" />
+                <img
+                  src={whyChooseUsImage}
+                  alt="Why Choose Us"
+                  className="relative rounded-2xl shadow-xl w-full object-cover"
+                />
+              </div>
+            </AnimatedSection>
+
+            <AnimatedSection direction="right">
               <span className="text-accent font-semibold text-sm uppercase tracking-wider">
                 Why Choose Us
               </span>
@@ -265,8 +312,8 @@ const Home = () => {
                 Experience You Can Trust
               </h2>
               <p className="text-muted-foreground text-lg mb-8">
-                With over a decade of industry experience, we understand what businesses 
-                need from their printing solutions. Our commitment to quality and service 
+                With over a decade of industry experience, we understand what businesses
+                need from their printing solutions. Our commitment to quality and service
                 has made us the preferred choice for hundreds of companies.
               </p>
 
@@ -295,45 +342,12 @@ const Home = () => {
                 ))}
               </div>
             </AnimatedSection>
-
-            <AnimatedSection direction="right">
-              <div className="relative">
-                <div className="absolute -inset-4 bg-accent/10 rounded-3xl" />
-                <div className="relative bg-card p-8 rounded-2xl border border-border shadow-xl">
-                  <div className="text-center mb-8">
-                    <div className="font-display text-6xl font-bold text-accent mb-2">
-                      10+
-                    </div>
-                    <div className="text-xl font-semibold text-foreground">
-                      Years of Industry Experience
-                    </div>
-                  </div>
-                  <div className="grid grid-cols-2 gap-6">
-                    {[
-                      { value: "500+", label: "Satisfied Clients" },
-                      { value: "24/7", label: "Support Available" },
-                      { value: "99%", label: "Uptime Guaranteed" },
-                      { value: "1000+", label: "Projects Completed" },
-                    ].map((stat) => (
-                      <div key={stat.label} className="text-center p-4 bg-muted rounded-xl">
-                        <div className="font-display text-2xl font-bold text-foreground">
-                          {stat.value}
-                        </div>
-                        <div className="text-sm text-muted-foreground">
-                          {stat.label}
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            </AnimatedSection>
           </div>
         </div>
       </section>
 
       {/* Industries Section */}
-      <section className="py-20 lg:py-28 bg-primary">
+      <section className="py-20 bg-primary">
         <div className="container mx-auto px-4 lg:px-8">
           <AnimatedSection className="text-center max-w-3xl mx-auto mb-16">
             <span className="text-accent font-semibold text-sm uppercase tracking-wider">
@@ -347,7 +361,7 @@ const Home = () => {
             </p>
           </AnimatedSection>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {industries.map((industry, index) => (
               <AnimatedSection
                 key={industry.name}
@@ -377,6 +391,12 @@ const Home = () => {
           </AnimatedSection>
         </div>
       </section>
+      {/* Enquiry Modal */}
+      <EnquiryModal
+        isOpen={isModalOpen}
+        onClose={() => setIsModalOpen(false)}
+        selectedPrinter={selectedPrinter}
+      />
     </Layout>
   );
 };

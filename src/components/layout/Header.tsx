@@ -1,8 +1,9 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X, Printer, Phone } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import logo from "@/assets/logo.png";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -30,33 +31,20 @@ const Header = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled
-          ? "bg-card/95 backdrop-blur-md shadow-lg py-3"
-          : "bg-transparent py-5"
-      }`}
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isScrolled
+        ? "bg-card/95 backdrop-blur-md shadow-lg py-2"
+        : "bg-transparent py-4"
+        }`}
     >
       <div className="container mx-auto px-4 lg:px-8">
         <nav className="flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3 group">
-            <div className={`p-2 rounded-xl transition-all duration-300 ${
-              isScrolled ? "bg-primary" : "bg-accent"
-            }`}>
-              <Printer className="w-6 h-6 text-primary-foreground" />
-            </div>
-            <div>
-              <span className={`font-display font-bold text-xl transition-colors duration-300 ${
-                isScrolled ? "text-foreground" : "text-primary-foreground"
-              }`}>
-                PrintPro
-              </span>
-              <span className={`block text-xs font-medium transition-colors duration-300 ${
-                isScrolled ? "text-muted-foreground" : "text-primary-foreground/70"
-              }`}>
-                Rental Solutions
-              </span>
-            </div>
+            <img
+              src={logo}
+              alt="Idev Printers"
+              className="h-14 w-auto object-cover"
+            />
           </Link>
 
           {/* Desktop Navigation */}
@@ -65,15 +53,14 @@ const Header = () => {
               <Link
                 key={link.path}
                 to={link.path}
-                className={`relative font-medium transition-colors duration-300 py-2 ${
-                  isScrolled
-                    ? location.pathname === link.path
-                      ? "text-accent"
-                      : "text-foreground hover:text-accent"
-                    : location.pathname === link.path
+                className={`relative font-medium transition-colors duration-300 py-2 ${isScrolled
+                  ? location.pathname === link.path
+                    ? "text-accent"
+                    : "text-foreground hover:text-accent"
+                  : location.pathname === link.path
                     ? "text-accent"
                     : "text-primary-foreground hover:text-accent"
-                }`}
+                  }`}
               >
                 {link.name}
                 {location.pathname === link.path && (
@@ -88,12 +75,6 @@ const Header = () => {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-4">
-            <a href="tel:+919876543210" className={`flex items-center gap-2 font-medium transition-colors duration-300 ${
-              isScrolled ? "text-foreground" : "text-primary-foreground"
-            }`}>
-              <Phone className="w-4 h-4" />
-              <span>+91 98765 43210</span>
-            </a>
             <Link to="/contact">
               <Button variant="accent" size="default">
                 Send Enquiry
@@ -104,9 +85,8 @@ const Header = () => {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className={`lg:hidden p-2 rounded-lg transition-colors ${
-              isScrolled ? "text-foreground" : "text-primary-foreground"
-            }`}
+            className={`lg:hidden p-2 rounded-lg transition-colors ${isScrolled ? "text-foreground" : "text-primary-foreground"
+              }`}
           >
             {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -120,7 +100,7 @@ const Header = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="lg:hidden bg-card border-t border-border"
+            className="lg:hidden bg-card border-t border-border max-h-[85vh] overflow-y-auto"
           >
             <div className="container mx-auto px-4 py-6">
               <div className="flex flex-col gap-4">
@@ -128,11 +108,10 @@ const Header = () => {
                   <Link
                     key={link.path}
                     to={link.path}
-                    className={`font-medium py-3 px-4 rounded-lg transition-colors ${
-                      location.pathname === link.path
-                        ? "bg-accent/10 text-accent"
-                        : "text-foreground hover:bg-muted"
-                    }`}
+                    className={`font-medium py-3 px-4 rounded-lg transition-colors ${location.pathname === link.path
+                      ? "bg-accent/10 text-accent"
+                      : "text-foreground hover:bg-muted"
+                      }`}
                   >
                     {link.name}
                   </Link>
